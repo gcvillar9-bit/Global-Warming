@@ -82,6 +82,32 @@
     else { raf = 0; cx.clearRect(0, 0, innerWidth, innerHeight); }
   }
 
+  /* ---------- Artwork and glyphs ---------- */
+  /** An <img> of one of the rendered toy icons in img/art. */
+  function art(name, cls) {
+    const i = new Image();
+    i.src = "img/art/" + name + ".webp";
+    i.alt = "";
+    i.draggable = false;
+    i.className = "art" + (cls ? " " + cls : "");
+    return i;
+  }
+  /** "art:sun" shows a rendered icon; anything else is shown as text. */
+  function setIcon(el, icon) {
+    el.textContent = "";
+    if (/^art:/.test(icon)) el.appendChild(art(icon.slice(4))); else el.textContent = icon;
+  }
+  const GLYPHS = {
+    home: '<path d="M4 11.2 12 4l8 7.2V19a1.6 1.6 0 0 1-1.6 1.6H15v-5.2H9v5.2H5.6A1.6 1.6 0 0 1 4 19z" fill="currentColor"/>',
+    pause: '<rect x="5.5" y="4.5" width="4.6" height="15" rx="1.8" fill="currentColor"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.8" fill="currentColor"/>',
+    play: '<path d="M7 5.2c0-1 1.1-1.6 2-1.1l10.4 6.4c.9.5.9 1.7 0 2.2L9 19.2c-.9.5-2-.1-2-1.1z" fill="currentColor"/>',
+    sound: '<path d="M4 9.4h3.4L12 5.6c.6-.5 1.5-.1 1.5.7v11.4c0 .8-.9 1.2-1.5.7l-4.6-3.8H4c-.6 0-1-.4-1-1v-3.2c0-.6.4-1 1-1z" fill="currentColor"/><path d="M16.4 9a4.4 4.4 0 0 1 0 6M18.9 6.6a7.8 7.8 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    mute: '<path d="M4 9.4h3.4L12 5.6c.6-.5 1.5-.1 1.5.7v11.4c0 .8-.9 1.2-1.5.7l-4.6-3.8H4c-.6 0-1-.4-1-1v-3.2c0-.6.4-1 1-1z" fill="currentColor"/><path d="m16.8 9.6 4.6 4.8M21.4 9.6l-4.6 4.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+    replay: '<path d="M5.2 12.4a6.9 6.9 0 1 0 2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4.2 3.9v5.2h5.2z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  };
+  const svg = (name) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + GLYPHS[name] + "</svg>";
+  document.querySelectorAll("[data-glyph]").forEach((el) => el.insertAdjacentHTML("afterbegin", svg(el.dataset.glyph)));
+
   /* ---------- Toasts ---------- */
   let host = null;
   function toast(icon, title, sub, opts) {
@@ -97,7 +123,7 @@
     el.className = "toast" + (o.cls ? " " + o.cls : "");
     const ic = document.createElement("div");
     ic.className = "t-icon";
-    ic.textContent = icon;
+    setIcon(ic, icon);
     const body = document.createElement("div");
     const b = document.createElement("b");
     b.textContent = title;
@@ -131,21 +157,21 @@
   /* ---------- Badges (saved per browser) ---------- */
   const BADGE_KEY = "coolit.badges";
   const BADGES = {
-    first_turbine: { icon: "🌬️", name: "First Turbine", desc: "Turned your first polluter clean." },
-    slicer: { icon: "🔪", name: "Molecule Slicer", desc: "Sliced 100 CO₂ molecules in one game." },
-    combo10: { icon: "🔥", name: "Cool Streak", desc: "Hit a 10× combo." },
-    combo30: { icon: "🧊", name: "Ice Cold", desc: "Hit a 30× combo." },
-    combo60: { icon: "🥶", name: "Absolute Zero", desc: "Hit a 60× combo." },
-    permit: { icon: "🚫", name: "Permit Denied", desc: "Blocked a polluter before it was built." },
-    firefighter: { icon: "🚒", name: "Firefighter", desc: "Put out 10 wildfires in one game." },
-    survivor: { icon: "📅", name: "Made It to 2050", desc: "Survived until 2050." },
-    paris: { icon: "🏆", name: "Paris Hero", desc: "Finished 2050 at or below +1.5 °C." },
-    net_negative: { icon: "🌿", name: "Net Negative", desc: "Brought the planet below where you started." },
-    quiz_perfect: { icon: "🧠", name: "Climate Brain", desc: "10/10 in Fact or Myth." },
-    quiz_streak: { icon: "⚡", name: "On a Roll", desc: "5 correct answers in a row." },
-    stripes: { icon: "🎼", name: "Data DJ", desc: "Listened to 146 years of warming." },
-    pledge: { icon: "💚", name: "Cool Mover", desc: "Made your Cool Moves pledge card." },
-    all_modes: { icon: "🌍", name: "Planet Explorer", desc: "Tried every part of COOL IT!" },
+    first_turbine: { icon: "art:wind", name: "First Turbine", desc: "Turned your first polluter clean." },
+    slicer: { icon: "art:knife", name: "Molecule Slicer", desc: "Sliced 100 CO₂ molecules in one game." },
+    combo10: { icon: "art:streak", name: "Cool Streak", desc: "Hit a 10× combo." },
+    combo30: { icon: "art:icecube", name: "Ice Cold", desc: "Hit a 30× combo." },
+    combo60: { icon: "art:zero", name: "Absolute Zero", desc: "Hit a 60× combo." },
+    permit: { icon: "art:deny", name: "Permit Denied", desc: "Blocked a polluter before it was built." },
+    firefighter: { icon: "art:rain", name: "Firefighter", desc: "Put out 10 wildfires in one game." },
+    survivor: { icon: "art:calendar", name: "Made It to 2050", desc: "Survived until 2050." },
+    paris: { icon: "art:trophy", name: "Paris Hero", desc: "Finished 2050 at or below +1.5 °C." },
+    net_negative: { icon: "art:sprout", name: "Net Negative", desc: "Brought the planet below where you started." },
+    quiz_perfect: { icon: "art:brain", name: "Climate Brain", desc: "10/10 in Fact or Myth." },
+    quiz_streak: { icon: "art:bolt", name: "On a Roll", desc: "5 correct answers in a row." },
+    stripes: { icon: "art:record", name: "Data DJ", desc: "Listened to 146 years of warming." },
+    pledge: { icon: "art:heart", name: "Cool Mover", desc: "Made your Cool Moves pledge card." },
+    all_modes: { icon: "art:globe", name: "Planet Explorer", desc: "Tried every part of COOL IT!" },
   };
   function loadBadges() {
     try { return JSON.parse(localStorage.getItem(BADGE_KEY) || "{}") || {}; } catch (e) { return {}; }
@@ -184,5 +210,5 @@
     window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
   }
 
-  window.FX = { confetti, toast, clearToasts, buzz, award, BADGES, loadBadges, visit, getStore, setStore };
+  window.FX = { art, setIcon, svg, confetti, toast, clearToasts, buzz, award, BADGES, loadBadges, visit, getStore, setStore };
 })();

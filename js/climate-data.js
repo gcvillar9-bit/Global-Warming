@@ -26,4 +26,16 @@ window.CLIMATE_DATA = {
     const i = Math.max(0, Math.min(PAL.length - 1, Math.floor(t * PAL.length)));
     return PAL[i];
   };
+
+  // The original palette tops out near today's heat, so future years need more room:
+  // cooler futures step back down the reds, hotter ones burn toward black.
+  const FUTURE = [[1.0, "#fb6a4a"], [1.1, "#ef3b2c"], [1.2, "#cb181d"], [1.32, "#a50f15"], [1.42, "#7d0a12"], [1.55, "#54040f"], [1.7, "#36020d"], [2.0, "#14010a"]];
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  /** Stripe colour for a temperature given as °C above pre-industrial. */
+  D.futureColor = function (temp) {
+    let i = 1;
+    while (i < FUTURE.length - 1 && temp > FUTURE[i][0]) i++;
+    const [t0, a] = FUTURE[i - 1], [t1, b] = FUTURE[i], k = Math.max(0, Math.min(1, (temp - t0) / (t1 - t0))), x = rgb(a), y = rgb(b);
+    return "rgb(" + x.map((v, j) => Math.round(v + (y[j] - v) * k)).join(",") + ")";
+  };
 })(window.CLIMATE_DATA);

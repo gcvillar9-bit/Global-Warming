@@ -40,28 +40,61 @@
   }
 
   function xOf(i) { return (i / N) * W; }
+
+  /* Each stripe is a string. Plucking one sets it swinging, and its neighbours with it. */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const amp = new Float32Array(N + 1), age = new Float32Array(N + 1);
+  let ringing = false, lastT = 0;
+  function pluck(i, power) {
+    if (calm) return;
+    const reach = 3;
+    for (let k = -reach; k <= reach + 1; k++) {
+      const b = i + k;
+      if (b <= 0 || b >= N) continue;
+      const a = power * (1 - Math.abs(k - 0.5) / (reach + 1.2));
+      if (a > Math.abs(amp[b])) { amp[b] = a * (k > 0 ? 1 : -1); age[b] = 0; }
+    }
+    if (!ringing) { ringing = true; lastT = performance.now(); requestAnimationFrame(ring); }
+  }
+  function ring(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    let alive = false;
+    for (let b = 1; b < N; b++) { if (!amp[b]) continue; age[b] += dt; amp[b] *= Math.exp(-2.7 * dt); if (Math.abs(amp[b]) < 0.25) amp[b] = 0; else alive = true; }
+    ringing = alive;
+    if (!playing) draw();
+    if (alive) requestAnimationFrame(ring);
+  }
+  /** How far string b bows out at mid-height right now. */
+  const bow = (b) => (amp[b] ? amp[b] * Math.sin(age[b] * (34 + b * 0.16)) * 2 : 0);
+
   function draw() {
-    ctx.fillStyle = "#050816";
+    ctx.fillStyle = "#081230";
     ctx.fillRect(0, 0, W, H);
     const sw = W / N;
-    for (let i = 0; i < Math.min(N, Math.ceil(shown)); i++) {
+    // painted right to left, each stripe as everything left of its right-hand string
+    for (let i = Math.min(N, Math.ceil(shown)) - 1; i >= 0; i--) {
+      const x = xOf(i + 1) + 0.6, d = bow(i + 1), k = playing ? Math.max(0, Math.min(1, (shown - i) / 9)) : 1, h = H * (1 - Math.pow(1 - k, 3));
       ctx.fillStyle = D.color(D.temps[i][1]);
-      ctx.fillRect(Math.floor(xOf(i)), 0, Math.ceil(sw) + 1, H);
+      if (h < H) { ctx.fillRect(xOf(i), 0, sw + 1, h); continue; }
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(x, 0);
+      if (d) ctx.quadraticCurveTo(x + d, H / 2, x, H); else ctx.lineTo(x, H);
+      ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
     }
-    // glow on the newest stripe while playing
+    // light spills off the newest stripe while playing
     if (playing && shown < N) {
-      const i = Math.floor(shown);
-      const g = ctx.createLinearGradient(xOf(i) - 30, 0, xOf(i) + 10, 0);
-      g.addColorStop(0, "rgba(255,255,255,0)");
-      g.addColorStop(1, "rgba(255,255,255,0.35)");
-      ctx.fillStyle = g;
-      ctx.fillRect(xOf(i) - 30, 0, 40, H);
+      const x = xOf(Math.floor(shown)), g = ctx.createLinearGradient(x, 0, x + 130, 0), c = D.color(D.temps[Math.floor(shown)][1]);
+      g.addColorStop(0, c); g.addColorStop(1, "rgba(8,18,48,0)");
+      ctx.globalAlpha = 0.55; ctx.fillStyle = g; ctx.fillRect(x, 0, 130, H); ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.fillRect(x - 1, 0, 3, H);
     }
     const top = H * 0.16, bottom = H * 0.62;
     if (showLine) {
       const ys = (v) => bottom - ((v + 0.6) / 2.0) * (bottom - top);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.lineWidth = 5;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#fff4dc";
       ctx.shadowColor = "rgba(0,0,0,0.6)";
       ctx.shadowBlur = 6;
       ctx.beginPath();
@@ -78,15 +111,14 @@
       ctx.strokeStyle = "rgba(255,255,255,0.7)";
       ctx.beginPath(); ctx.moveTo(0, y15); ctx.lineTo(W, y15); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = "#fff";
-      ctx.font = "600 13px Inter, sans-serif";
-      ctx.fillText("+1.5 °C (Paris goal)", 12, y15 - 6);
+      label("+1.5 °C, the Paris goal", 14, y15 - 12, "#fff4dc");
     }
     if (showCo2) {
       const first = D.co2[0][0];
       const yc = (v) => bottom - ((v - 300) / 140) * (bottom - top);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#ffd23f";
+      ctx.lineWidth = 5;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#ffc83d";
       ctx.shadowColor = "rgba(0,0,0,0.6)";
       ctx.shadowBlur = 6;
       ctx.beginPath();
@@ -99,16 +131,24 @@
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "#ffd23f";
-      ctx.font = "600 13px Inter, sans-serif";
       const li = D.temps.findIndex((r) => r[0] === 1990);
-      if (li >= 0 && li < shown) ctx.fillText("CO₂ (ppm, Mauna Loa)", xOf(li) + 10, yc(co2ByYear[1990]) + 24);
+      if (li >= 0 && li < shown) label("CO₂ in the air (Mauna Loa)", Math.min(xOf(li) + 10, W - 226), yc(co2ByYear[1990]) + 40, "#ffc83d");
     }
     if (cursor >= 0) {
-      ctx.strokeStyle = "rgba(255,255,255,0.95)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(xOf(cursor) + 0.5, 0.5, Math.max(2, sw - 1), H - 1);
+      const cx = xOf(cursor) + sw / 2;
+      ctx.fillStyle = "#fff4dc"; ctx.strokeStyle = "#1a1038"; ctx.lineWidth = 3;
+      for (const [y, d] of [[0, 1], [H, -1]]) { ctx.beginPath(); ctx.moveTo(cx - 13, y - d * 3); ctx.lineTo(cx + 13, y - d * 3); ctx.lineTo(cx, y + d * 17); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     }
+  }
+
+  /** A little ink tag, so chart labels stay readable on any stripe. */
+  function label(text, x, y, color) {
+    ctx.font = "600 15px Fredoka, sans-serif";
+    const w = ctx.measureText(text).width;
+    ctx.fillStyle = "rgba(26,16,56,0.86)";
+    ctx.beginPath(); ctx.roundRect(x - 9, y - 17, w + 18, 25, 9); ctx.fill();
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
   }
 
   function noteFor(i) {
@@ -124,7 +164,7 @@
     $("ro-year").textContent = year;
     const t = $("ro-temp");
     t.textContent = (pre >= 0 ? "+" : "−") + Math.abs(pre).toFixed(2) + " °C";
-    t.style.color = pre < 0.4 ? "#cfe6ff" : pre < 0.9 ? "#fcbba1" : "#ff6b5b";
+    t.style.color = pre < 0.25 ? "#1f62c0" : pre < 0.7 ? "#c96a1c" : "#d12c1f";
     $("ro-co2").textContent = co2ByYear[year] ? Math.round(co2ByYear[year]) + " ppm CO₂" : "";
     const cap = $("ro-caption");
     if (CAPTIONS[year] && withCaption !== false) {
@@ -132,7 +172,7 @@
       cap.classList.remove("pop"); void cap.offsetWidth; cap.classList.add("pop");
       clearTimeout(capTimer);
       if (playing) capTimer = setTimeout(() => { if (playing) cap.textContent = ""; }, 1900);
-    } else if (!playing) cap.textContent = "vs. 1880–1900 average";
+    } else if (!playing) cap.textContent = "compared with the 1880–1900 average";
   }
 
   /* ---------- Playback ---------- */
@@ -155,15 +195,16 @@
   }
   function tick(now) {
     if (!playing) return;
-    const el = (now - t0) / 1000;
+    const el = Math.max(0, (now - t0) / 1000); // the first frame's timestamp can predate the click
     let i = Math.floor(el / STEP);
     // linger a little on captioned years so they can be read
-    shown = Math.min(N, el / STEP);
+    shown = Math.max(shown, Math.min(N, el / STEP)); // never retreat during the pauses below
     while (lastIdx < Math.min(i, N - 1)) {
       lastIdx++;
       const f = noteFor(lastIdx);
       const pre = D.vsPreindustrial(D.temps[lastIdx][1]);
       Sfx.note(f, 0.32, 0.11 + Math.max(0, pre) * 0.05, "triangle");
+      pluck(lastIdx, 5 + Math.max(0, pre) * 11);
       if (D.temps[lastIdx][0] % 10 === 0) Sfx.note(f / 2, 0.9, 0.06, "sine");
       setReadout(lastIdx);
       if (CAPTIONS[D.temps[lastIdx][0]]) {
@@ -201,6 +242,7 @@
       setReadout(i);
       $("readout").classList.add("show");
       const now = performance.now();
+      if (down) pluck(i, Math.max(7, W / N * 1.7));
       if (down && now - lastNote > 45) { Sfx.note(noteFor(i), 0.18, 0.1, "triangle"); lastNote = now; }
       draw();
     }
@@ -231,7 +273,7 @@
   $("btn-play").addEventListener("click", play);
   $("btn-replay").addEventListener("click", play);
   const muteBtn = $("btn-mute");
-  const sync = () => { muteBtn.textContent = Sfx.muted ? "🔇" : "🔊"; };
+  const sync = () => { muteBtn.innerHTML = FX.svg(Sfx.muted ? "mute" : "sound"); };
   muteBtn.addEventListener("click", () => { Sfx.unlock(); Sfx.toggleMute(); sync(); });
   sync();
   window.addEventListener("keydown", (e) => {
@@ -241,6 +283,7 @@
       setReadout(cursor);
       $("readout").classList.add("show");
       Sfx.note(noteFor(cursor), 0.2, 0.1, "triangle");
+      pluck(cursor, 12);
       draw();
     }
   });

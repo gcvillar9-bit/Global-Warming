@@ -1,22 +1,32 @@
-/* COOL IT! — shared styles */
+/* COOL IT! — shared styles
+ * Look: a vinyl toy world at night. Plum ink outlines, cream paper cards, chunky buttons you can press. */
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 :root {
   color-scheme: dark;
-  --bg: #070b1f;
-  --bg-2: #0e1535;
-  --panel: rgba(18, 26, 64, 0.72);
-  --panel-solid: #141d47;
-  --line: rgba(160, 190, 255, 0.16);
-  --text: #eef3ff;
-  --muted: #9aa8d6;
-  --mint: #3ef2a0;
-  --mint-2: #1fc983;
-  --ice: #7fdcff;
-  --sun: #ffd23f;
-  --coral: #ff6b5b;
-  --hot: #ff3d3d;
-  --violet: #9b7bff;
-  --radius: 20px;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --ink: #1a1038;
+  --ink-2: #2b1d55;
+  --bg: #081230;
+  --bg-2: #0d1b48;
+  --panel: rgba(20, 14, 52, 0.72);
+  --panel-solid: #1c1445;
+  --line: rgba(190, 200, 255, 0.17);
+  --cream: #fff4dc;
+  --cream-2: #ffe7bd;
+  --text: #f6f2ff;
+  --muted: #aeb6e0;
+  --paper-text: #2b1d55;
+  --paper-muted: #7a6b8f;
+  --mint: #4df0a6;
+  --mint-2: #24c981;
+  --ice: #8fe0ff;
+  --sun: #ffc83d;
+  --coral: #ff6a55;
+  --hot: #ff4238;
+  --violet: #a98bff;
+  --radius: 22px;
+  --shadow: 0 18px 50px rgba(6, 3, 24, 0.5);
   --font-fun: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -46,52 +56,64 @@ button {
 }
 
 .btn {
+  --face: var(--sun);
+  --face-hi: #ffe07a;
+  --lip: #d98a12;
+  --label: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5em;
-  padding: 0.85em 1.6em;
-  border-radius: 999px;
+  padding: 0.8em 1.6em;
+  border-radius: 20px;
   font-family: var(--font-fun);
-  font-weight: 600;
+  font-weight: 650;
   font-size: 1.1rem;
   text-decoration: none;
-  color: #052417;
-  background: linear-gradient(180deg, #6dffc0, var(--mint-2));
-  box-shadow: 0 6px 0 #0d8a57, 0 12px 30px rgba(62, 242, 160, 0.35);
+  color: var(--label);
+  background: linear-gradient(180deg, var(--face-hi), var(--face) 55%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px var(--ink), 0 8px 0 3px var(--lip), 0 11px 0 3px var(--ink), 0 24px 34px rgba(6, 3, 24, 0.45);
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s;
   user-select: none;
+  margin-bottom: 11px;
 }
-.btn:hover { filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 8px 0 #0d8a57, 0 16px 34px rgba(62, 242, 160, 0.45); }
-.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0d8a57, 0 6px 16px rgba(62, 242, 160, 0.3); }
-.btn.ghost {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 2px var(--line);
-}
-.btn.ghost:hover { background: rgba(255, 255, 255, 0.14); }
-.btn.hot {
-  color: #2a0500;
-  background: linear-gradient(180deg, #ff9b7a, var(--coral));
-  box-shadow: 0 6px 0 #b8382b, 0 12px 30px rgba(255, 107, 91, 0.35);
-}
-.btn.hot:active { box-shadow: 0 2px 0 #b8382b; }
+.btn:hover { filter: brightness(1.05); transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px var(--ink), 0 10px 0 3px var(--lip), 0 13px 0 3px var(--ink), 0 28px 38px rgba(6, 3, 24, 0.5); }
+.btn:active { transform: translateY(7px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 0 0 3px var(--ink), 0 1px 0 3px var(--lip), 0 4px 0 3px var(--ink), 0 10px 16px rgba(6, 3, 24, 0.4); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+.btn.ghost { --face: #43358a; --face-hi: #5a4aa8; --lip: #2b1d55; --label: #fff; }
+.btn.hot { --face: var(--coral); --face-hi: #ff9a86; --lip: #b93529; --label: #2a0500; }
+.btn.good { --face: var(--mint-2); --face-hi: #7bf5bd; --lip: #12855a; --label: #04281a; }
+.btn svg { width: 1.15em; height: 1.15em; }
 
 .icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
   display: inline-grid;
   place-items: center;
   font-size: 20px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  background: rgba(20, 14, 52, 0.62);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
   transition: background 0.2s, transform 0.12s;
   text-decoration: none;
   color: var(--text);
 }
-.icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.icon-btn svg { width: 22px; height: 22px; display: block; }
+.icon-btn:hover { background: rgba(60, 46, 124, 0.85); }
 .icon-btn:active { transform: scale(0.92); }
+.icon-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* Lettering that looks moulded out of the same plastic as everything else */
+.toy-type {
+  color: var(--cream);
+  text-shadow:
+    0 0.02em 0 #ffd98f, 0 0.045em 0 #ffb84a, 0 0.07em 0 #f08a2a,
+    -0.035em 0.03em 0 var(--ink), 0.035em 0.03em 0 var(--ink), -0.035em 0.1em 0 var(--ink), 0.035em 0.1em 0 var(--ink), 0 -0.035em 0 var(--ink),
+    0 0.14em 0 var(--ink), 0 0.24em 0.24em rgba(6, 3, 24, 0.55);
+}
+
+/* Artwork rendered from the game's own 3D models */
+.art { display: inline-block; object-fit: contain; -webkit-user-drag: none; user-select: none; }
 
 .panel {
   background: var(--panel);
@@ -127,7 +149,7 @@ button {
   align-items: center;
   gap: 8px;
 }
-.brand .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px var(--mint); }
+.brand .dot { display: inline-block; width: 30px; height: 30px; background: url("../img/art/globe.webp") center / contain no-repeat; }
 
 /* toasts */
 .toasts {
@@ -145,24 +167,25 @@ button {
 }
 .toast {
   pointer-events: none;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: rgba(14, 21, 53, 0.92);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  font-size: 0.95rem;
+  padding: 10px 16px 10px 12px;
+  border-radius: 20px;
+  background: rgba(26, 16, 56, 0.93);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12), 0 14px 34px rgba(6, 3, 24, 0.5);
+  font-size: 0.93rem;
   line-height: 1.35;
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  gap: 12px;
+  align-items: center;
   animation: toast-in 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
   width: 100%;
 }
 .toast.out { animation: toast-out 0.35s ease both; }
-.toast .t-icon { font-size: 1.5rem; line-height: 1; }
-.toast b { font-family: var(--font-fun); font-weight: 600; }
-.toast small { color: var(--muted); display: block; margin-top: 2px; }
-.toast.badge { border-color: rgba(255, 210, 63, 0.6); box-shadow: 0 0 30px rgba(255, 210, 63, 0.25), var(--shadow); }
+.toast .t-icon { font-size: 1.7rem; line-height: 1; flex: none; width: 50px; display: grid; place-items: center; }
+.toast .t-icon img { width: 50px; height: 50px; margin: -4px 0; }
+.toast b { font-family: var(--font-fun); font-weight: 600; font-size: 1.05rem; }
+.toast small { color: #cfd2f4; display: block; margin-top: 1px; font-size: 0.86rem; }
+.toast.badge { background: linear-gradient(180deg, #ffe07a, var(--sun)); color: var(--ink); box-shadow: 0 0 0 3px var(--ink), 0 14px 34px rgba(6, 3, 24, 0.5); }
+.toast.badge small { color: #5c4210; }
 
 @keyframes toast-in { from { opacity: 0; transform: translateY(24px) scale(0.9); } to { opacity: 1; transform: none; } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(12px) scale(0.95); } }

@@ -51,105 +51,105 @@
   /* Real-world solutions offered between chapters. Effects are game abstractions; facts are real. */
   const CARDS = [
     {
-      id: "heatpumps", icon: "♨️", name: "Heat Pumps",
+      id: "heatpumps", icon: "art:heatpump", hue: "sun", name: "Heat Pumps",
       effect: "New polluters appear 25% slower",
       fact: "Heat pumps are typically 3–5× more energy-efficient than gas boilers.",
       src: "IEA, The Future of Heat Pumps (2022)",
       apply: (m) => { m.spawn *= 0.75; },
     },
     {
-      id: "rooftop", icon: "🏠", name: "Rooftop Solar",
+      id: "rooftop", icon: "art:rooftop", hue: "sky", name: "Rooftop Solar",
       effect: "Auto-flips a polluter every 7 seconds",
       fact: "Solar PV now offers some of the cheapest electricity in history.",
       src: "IEA, World Energy Outlook 2020",
       apply: (m) => { m.autoConvert = m.autoConvert ? m.autoConvert * 0.6 : 7; },
     },
     {
-      id: "rainforest", icon: "🌳", name: "Protect Rainforests",
+      id: "rainforest", icon: "art:rainforest", hue: "leaf", name: "Protect Rainforests",
       effect: "Wildfires 45% less likely, trees absorb faster",
       fact: "The world's forests absorb about 7.6 billion tonnes more CO₂ each year than they release.",
       src: "Harris et al., Nature Climate Change (2021)",
       apply: (m) => { m.fire *= 0.55; m.absorb *= 1.3; },
     },
     {
-      id: "methane", icon: "🛢️", name: "Methane Leak Patrol",
+      id: "methane", icon: "art:methane", hue: "plum", name: "Methane Leak Patrol",
       effect: "Clears all methane now; future methane halved",
       fact: "Methane is responsible for around 30% of the rise in global temperature since the Industrial Revolution — and fixing leaks is cheap.",
       src: "IEA Global Methane Tracker",
       apply: (m, g) => { m.methane *= 0.5; g.clearMethane(); },
     },
     {
-      id: "wind", icon: "🌬️", name: "Wind Power",
+      id: "wind", icon: "art:wind", hue: "sky", name: "Wind Power",
       effect: "Every flip releases a gust that clears nearby CO₂",
       fact: "Wind and solar together made about 15% of the world's electricity in 2024 — and are growing fast.",
       src: "Ember, Global Electricity Review 2025",
       apply: (m) => { m.gust += 1; },
     },
     {
-      id: "buses", icon: "🚌", name: "Electric Buses",
+      id: "buses", icon: "art:bus", hue: "sun", name: "Electric Buses",
       effect: "Gas cars appear 50% less, car flips score double",
       fact: "Shenzhen, China, electrified its entire fleet of ~16,000 city buses by 2017.",
       src: "World Resources Institute",
       apply: (m) => { m.carSpawn *= 0.5; m.carBonus = 2; },
     },
     {
-      id: "bikes", icon: "🚲", name: "Bike Lanes",
+      id: "bikes", icon: "art:bike", hue: "leaf", name: "Bike Lanes",
       effect: "Combo timer lasts 50% longer",
       fact: "In Copenhagen, around 45% of all trips to work or school are made by bike.",
       src: "City of Copenhagen",
       apply: (m) => { m.combo *= 1.5; },
     },
     {
-      id: "diet", icon: "🥗", name: "Plant-Rich Diets",
+      id: "diet", icon: "art:salad", hue: "coral", name: "Plant-Rich Diets",
       effect: "Background emissions −20%",
       fact: "Food systems produce about a third of all human-caused greenhouse gas emissions.",
       src: "Crippa et al., Nature Food (2021)",
       apply: (m) => { m.bg *= 0.8; },
     },
     {
-      id: "waste", icon: "🍎", name: "Stop Food Waste",
+      id: "waste", icon: "art:apple", hue: "leaf", name: "Stop Food Waste",
       effect: "Background emissions −15%",
       fact: "Food loss and waste cause roughly 8–10% of global greenhouse gas emissions.",
       src: "UNEP Food Waste Index Report (2021)",
       apply: (m) => { m.bg *= 0.85; },
     },
     {
-      id: "batteries", icon: "🔋", name: "Grid Batteries",
+      id: "batteries", icon: "art:battery", hue: "plum", name: "Grid Batteries",
       effect: "Power-up bubbles appear 60% more often",
       fact: "Lithium-ion battery pack prices fell about 90% between 2010 and 2023.",
       src: "BloombergNEF",
       apply: (m) => { m.power *= 1.6; },
     },
     {
-      id: "reforest", icon: "🌱", name: "Reforestation",
+      id: "reforest", icon: "art:reforest", hue: "sky", name: "Reforestation",
       effect: "Instantly plants trees on every empty plot",
       fact: "Brazil's Atlantic Forest Restoration Pact aims to restore 15 million hectares of forest by 2050.",
       src: "Atlantic Forest Restoration Pact",
       apply: (m, g) => { g.plantAll(); },
     },
     {
-      id: "carbonprice", icon: "💰", name: "Carbon Pricing",
+      id: "carbonprice", icon: "art:coins", hue: "leaf", name: "Carbon Pricing",
       effect: "Polluters emit 25% slower",
       fact: "Carbon prices now cover about a quarter of global greenhouse gas emissions.",
       src: "World Bank, State and Trends of Carbon Pricing 2024",
       apply: (m) => { m.emit *= 0.75; },
     },
     {
-      id: "insulation", icon: "🧱", name: "Insulate Buildings",
+      id: "insulation", icon: "art:insulation", hue: "sky", name: "Insulate Buildings",
       effect: "Temperature rises 25% more slowly",
       fact: "Buildings account for roughly 30% of global final energy use.",
       src: "IEA",
       apply: (m) => { m.inertia *= 0.75; },
     },
     {
-      id: "mangroves", icon: "🦀", name: "Mangrove Guardians",
+      id: "mangroves", icon: "art:crab", hue: "sky", name: "Mangrove Guardians",
       effect: "Trees absorb CO₂ 50% faster",
       fact: "Mangrove forests can store up to four times more carbon per hectare than many tropical forests — mostly in their mud.",
       src: "Donato et al., Nature Geoscience (2011)",
       apply: (m) => { m.absorb *= 1.5; },
     },
     {
-      id: "steel", icon: "⚙️", name: "Green Steel",
+      id: "steel", icon: "art:gear", hue: "plum", name: "Green Steel",
       effect: "Background emissions −15%",
       fact: "Steel makes up about 7% of energy-related CO₂. Sweden's HYBRIT made the first fossil-free steel with hydrogen in 2021.",
       src: "IEA; HYBRIT",
@@ -158,16 +158,17 @@
   ];
 
   const POWERUPS = {
-    sun: { icon: "☀️", name: "Solar Surge", color: "#ffd23f", fact: "Sunlight hitting Earth in about an hour and a half carries more energy than humanity uses in a year." },
-    seed: { icon: "🌱", name: "Green Wave", color: "#3ef2a0", fact: "Trees, soils and oceans currently soak up about half of the CO₂ we emit each year." },
-    vac: { icon: "🌀", name: "Carbon Vacuum", color: "#9b7bff", fact: "Direct air capture machines exist today — but they're tiny. Cutting emissions is far cheaper than vacuuming them later." },
-    rain: { icon: "🌧️", name: "Rain Cloud", color: "#7fdcff", fact: "Hotter air dries out forests. Fire seasons have grown longer across much of the world." },
+    sun: { icon: "☀️", art: "art:sun", name: "Solar Surge", color: "#ffd23f", fact: "Sunlight hitting Earth in about an hour and a half carries more energy than humanity uses in a year." },
+    seed: { icon: "🌱", art: "art:seed", name: "Green Wave", color: "#3ef2a0", fact: "Trees, soils and oceans currently soak up about half of the CO₂ we emit each year." },
+    vac: { icon: "🌀", art: "art:vac", name: "Carbon Vacuum", color: "#9b7bff", fact: "Direct air capture machines exist today — but they're tiny. Cutting emissions is far cheaper than vacuuming them later." },
+    rain: { icon: "🌧️", art: "art:rain", name: "Rain Cloud", color: "#7fdcff", fact: "Hotter air dries out forests. Fire seasons have grown longer across much of the world." },
   };
 
   /* ------------------------------------------------------------------ */
   /* Canvas sizing                                                       */
   /* ------------------------------------------------------------------ */
   let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R = 100, ITEM = 24, MOL_R = 10, BAND_MIN = 0, BAND_MAX = 0;
+  let STRX = 1, STRY = 1; // how far the sky band stretches past a circle on wide / tall screens
   function resize() {
     const oldR = R, oldH = H;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -178,13 +179,15 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const portrait = H > W;
     CX = W / 2;
-    CY = portrait ? H * 0.55 : H * 0.55;
+    CY = portrait ? H * 0.53 : H * 0.55;
     const avail = Math.min(W * (portrait ? 0.92 : 0.8), (H - 110) * 0.98);
-    R = Math.max(70, avail * 0.27);
+    R = Math.max(70, avail * (portrait ? 0.285 : 0.27));
     ITEM = R * 0.3;
-    MOL_R = Math.max(8, R * 0.052);
+    MOL_R = Math.max(9, R * 0.06);
     BAND_MIN = R + ITEM * 1.7;
     BAND_MAX = Math.max(BAND_MIN + 30, Math.min(W / 2 - 18, CY - 70, H - CY - 18, R * 2.1));
+    STRX = clamp((W / 2 - 110) / BAND_MAX, 1, 1.4);
+    STRY = clamp(Math.min(CY - 96, H - CY - 34) / BAND_MAX, 1, 1.45);
     // Keep the existing sky reachable when the window changes shape.
     if (S && oldR) {
       const k = R / oldR;
@@ -198,7 +201,52 @@
       }
     }
     stars = makeStars();
+    if (world) world.resize({ W, H, CX, CY, R, ITEM, MOL_R });
   }
+
+  /* ------------------------------------------------------------------ */
+  /* 3D world (js/world3d.js), with the flat 2D drawing as a fallback    */
+  /* ------------------------------------------------------------------ */
+  let world = null;
+  const sceneCv = $("scene");
+  function go2D() {
+    world = null;
+    if (sceneCv) sceneCv.style.display = "none";
+    document.body.classList.remove("is3d");
+  }
+  function boot3D() {
+    if (!sceneCv || !window.World3D || /[?&]2d\b/.test(location.search)) return go2D();
+    try {
+      world = World3D.create({ canvas: sceneCv, onHopeless: go2D });
+      document.body.classList.add("is3d");
+    } catch (e) { go2D(); }
+  }
+
+  // The camera: where the planet sits on screen in each phase. Playing is always (0, 0, 1),
+  // but taps are converted through the live view so they stay true while it glides in.
+  const view = { x: 0, y: 0, zoom: 1, px: 0, py: 0, look: null, still: reduceMotion };
+  let punch = 0;
+  function viewTarget() {
+    const wide = W > 900 || (H < 560 && W > H); // side by side on desktops and landscape phones
+    if (S.phase === "title") return wide ? { x: W * 0.215, y: -H * 0.01, zoom: 1.22 } : { x: 0, y: -H * 0.255, zoom: Math.min(0.92, (H * 0.40) / (R * 3)) };
+    if (S.phase === "over") return wide ? { x: -W * 0.235, y: -H * 0.03, zoom: 1.02 } : { x: 0, y: -H * 0.33, zoom: Math.min(0.8, (H * 0.30) / (R * 3)) };
+    if (S.phase === "upgrade" || S.phase === "picking") return { x: 0, y: wide ? H * 0.02 : 0, zoom: wide ? 1.16 : 1.1 };
+    return { x: 0, y: 0, zoom: 1 };
+  }
+  function moveView(dt, snap) {
+    const to = viewTarget(), k = snap ? 1 : 1 - Math.exp(-(S.phase === "playing" ? 4.6 : 3.2) * dt);
+    punch = Math.max(0, punch - dt * 3.2);
+    view.x += (to.x - view.x) * k;
+    view.y += (to.y - view.y) * k;
+    view.base = (view.base || to.zoom) + (to.zoom - (view.base || to.zoom)) * k;
+    view.zoom = view.base * (1 + (reduceMotion ? 0 : 0.035 * punch * punch));
+    if (reduceMotion) { view.px = view.py = 0; return; }
+    const idle = S.t * 0.35;
+    view.px = hovering ? clamp((lookX - W / 2) / (W / 2), -1, 1) * 0.8 : Math.sin(idle) * 0.45;
+    view.py = hovering ? clamp(-(lookY - H / 2) / (H / 2), -1, 1) * 0.8 : Math.cos(idle * 0.8) * 0.35;
+  }
+  const toGameX = (x) => CX + (x - CX - view.x) / view.zoom;
+  const toGameY = (y) => CY + (y - CY - view.y) / view.zoom;
 
   let stars = [];
   function makeStars() {
@@ -263,6 +311,10 @@
       stats: { sliced: 0, flipped: 0, denied: 0, fires: 0, burned: 0, powerups: 0 },
       seen: {},
       queue: [], // delayed actions for cascades
+      buildTime: TUNE.build,
+      shades: 0, // seconds left wearing the victory sunglasses
+      flash: 0,
+      history: [], // [year, temperature] as each year ends: your own warming stripes
     };
     for (let i = 0; i < SLOTS; i++) s.slots.push({ type: null, t: 0, grow: 1, emitT: 0, smokeT: 0, absorbT: 0, burnT: 0, next: null, pop: 0 });
     // Starting world: a handful of polluters and some forest.
@@ -325,6 +377,7 @@
     const qx = x0 + t * dx - px, qy = y0 + t * dy - py;
     return Math.sqrt(qx * qx + qy * qy);
   }
+  const sway = (t) => Math.sin(t * 0.11) * 0.42;
   function slotAngle(i) { return (i / SLOTS) * TAU + S.rot - Math.PI / 2; }
   function slotBase(i) { const a = slotAngle(i); return { a, x: CX + Math.cos(a) * R, y: CY + Math.sin(a) * R }; }
   function slotCenter(i, lift) {
@@ -334,8 +387,9 @@
   }
   function molPos(m) {
     const wob = Math.sin(S.t * 1.7 + m.wob) * 4;
-    m.x = CX + Math.cos(m.ang) * (m.dist + wob);
-    m.y = CY + Math.sin(m.ang) * (m.dist + wob);
+    const k = clamp((m.dist - BAND_MIN) / (BAND_MAX - BAND_MIN), 0, 1);
+    m.x = CX + Math.cos(m.ang) * (m.dist + wob) * (1 + (STRX - 1) * k);
+    m.y = CY + Math.sin(m.ang) * (m.dist + wob) * (1 + (STRY - 1) * k);
   }
   function sky() {
     let c = 0;
@@ -358,6 +412,8 @@
         x, y,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp,
+        z: 0,
+        vz: Math.random() * sp * 0.8,
         life: (o.life || 0.7) * (0.6 + Math.random() * 0.6),
         max: o.life || 0.7,
         size: (o.size || 4) * (0.6 + Math.random() * 0.8),
@@ -372,7 +428,7 @@
     }
   }
   function ring(x, y, color, size) {
-    S.parts.push({ x, y, vx: 0, vy: 0, life: 0.45, max: 0.45, size: size || ITEM, color, shape: "ring", grav: 0, drag: 0, rot: 0, vr: 0, grow: 0 });
+    S.parts.push({ x, y, z: 0, vx: 0, vy: 0, life: 0.45, max: 0.45, size: size || ITEM, color, shape: "ring", grav: 0, drag: 0, rot: 0, vr: 0, grow: 0 });
   }
   function floatText(x, y, text, color, size) {
     const f = { x, y, text, color: color || "#fff", size: size || 18, life: 1.1, max: 1.1 };
@@ -388,8 +444,8 @@
     S.comboT = 1.15 * S.mods.combo;
     if (S.combo > S.bestCombo) S.bestCombo = S.combo;
     if (S.combo === 10) { banner("COOL STREAK!", "10× combo"); FX.award("combo10"); }
-    if (S.combo === 30) { banner("ICE COLD!", "30× combo"); FX.award("combo30"); Sfx.fanfare(); }
-    if (S.combo === 60) { banner("ABSOLUTE ZERO!", "60× combo — legendary"); FX.award("combo60"); Sfx.fanfare(); FX.confetti({ count: 80 }); }
+    if (S.combo === 30) { S.shades = 4; punch = 1; banner("ICE COLD!", "30× combo"); FX.award("combo30"); Sfx.fanfare(); }
+    if (S.combo === 60) { S.shades = 6; S.flash = 0.35; punch = 1; banner("ABSOLUTE ZERO!", "60× combo — legendary"); FX.award("combo60"); Sfx.fanfare(); FX.confetti({ count: 80 }); }
     if (S.combo % 5 === 0 && S.combo > 0) S.joy = 0.8;
   }
   function comboStep() {
@@ -413,8 +469,9 @@
     addCombo();
     S.stats.sliced++;
     const leaf = ["#3ef2a0", "#7fdcff", "#b4ffdc", "#ffffff"];
-    burst(m.x, m.y, 10, { color: leaf, speed: 160, size: 4, life: 0.6, shape: Math.random() < 0.5 ? "leaf" : "circle" });
-    burst(m.x, m.y, 4, { color: m.kind === "ch4" ? "#ffb35c" : "#9aa3b5", speed: 60, size: 6, life: 0.4 });
+    burst(m.x, m.y, 6, { color: ["#3ef2a0", "#37c871", "#a4f5b0"], speed: 190, size: 5, life: 0.75, shape: "leaf" });
+    burst(m.x, m.y, 5, { color: leaf, speed: 150, size: 3, life: 0.6 });
+    burst(m.x, m.y, 2, { color: m.kind === "ch4" ? "#fff3df" : "#ff4238", speed: 230, size: MOL_R * 0.72, life: 0.5, grav: 260 });
     ring(m.x, m.y, "rgba(127,220,255,0.9)", MOL_R * 2);
     addScore(m.kind === "ch4" ? 25 : 10, m.x, m.y - 10, m.kind === "ch4" ? "#ffd23f" : "#b4ffdc");
     if (!quiet) { Sfx.pop(comboStep()); FX.buzz(8); }
@@ -499,10 +556,12 @@
     const def = POWERUPS[p.kind];
     burst(p.x, p.y, 30, { color: [def.color, "#ffffff"], speed: 280, size: 5, life: 0.9, shape: "star" });
     ring(p.x, p.y, def.color, R * 0.5);
+    punch = 1;
+    S.flash = 0.22;
     Sfx.powerup();
     FX.buzz([20, 40, 20]);
-    banner(def.icon + " " + def.name, "");
-    FX.toast(def.icon, def.name, def.fact, { ms: 5200 });
+    banner(def.name + "!", "");
+    FX.toast(def.art, def.name, def.fact, { ms: 5200 });
     addScore(100, p.x, p.y, def.color);
     S.joy = 1.2;
     if (p.kind === "sun") {
@@ -554,7 +613,7 @@
   /* ------------------------------------------------------------------ */
   const trail = [];
   let pointerDown = false;
-  let lookX = 0, lookY = 0;
+  let lookX = 0, lookY = 0, hovering = false;
 
   function sliceSegment(x0, y0, x1, y1) {
     if (!S || S.phase !== "playing") return;
@@ -598,6 +657,7 @@
     addScore(25 * swipeHits, x, y - 8, "#ffd23f");
     Sfx.sparkle();
     S.joy = Math.max(S.joy, 0.9);
+    punch = Math.max(punch, Math.min(1, swipeHits / 8));
     if (swipeHits >= 5) S.shake = Math.max(S.shake, 4);
   }
 
@@ -613,7 +673,10 @@
       trail.length = 0;
     }
     pointerDown = true;
-    const x = e.clientX, y = e.clientY;
+    const x = toGameX(e.clientX), y = toGameY(e.clientY);
+    lookX = e.clientX;
+    lookY = e.clientY;
+    hovering = true;
     pointers.set(e.pointerId, { x, y });
     trail.push({ x, y, t: performance.now(), id: e.pointerId });
     sliceSegment(x, y, x, y);
@@ -622,12 +685,13 @@
   function onMove(e) {
     lookX = e.clientX;
     lookY = e.clientY;
+    hovering = true;
     const prevPt = pointers.get(e.pointerId);
     if (!prevPt || !S || S.phase !== "playing") return;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     let lastPt = prevPt;
     for (const ev of evs.length ? evs : [e]) {
-      const x = ev.clientX, y = ev.clientY;
+      const x = toGameX(ev.clientX), y = toGameY(ev.clientY);
       sliceSegment(lastPt.x, lastPt.y, x, y);
       lastPt = { x, y };
       trail.push({ x, y, t: performance.now(), id: e.pointerId });
@@ -638,6 +702,7 @@
   function onUp(e) {
     if (e && e.pointerId != null) pointers.delete(e.pointerId);
     else pointers.clear();
+    if (e && e.pointerType !== "mouse" && !pointers.size) hovering = false;
     pointerDown = pointers.size > 0;
   }
 
@@ -666,7 +731,7 @@
     burst(c.x, c.y, 6, { color: "#a8a29e", speed: 60, size: 6, life: 0.5 });
     if (!S.seen.build) {
       S.seen.build = 1;
-      FX.toast("🚧", "A new fossil plant is going up!", "Tap the construction site before it finishes to deny the permit.");
+      FX.toast("art:deny", "A new fossil plant is going up!", "Tap the construction site before it finishes to deny the permit.");
     }
   }
 
@@ -687,20 +752,20 @@
   function emitMethane() {
     // Thawing permafrost bubbles up near the poles.
     const top = Math.random() < 0.5;
-    const a = (top ? -Math.PI / 2 : Math.PI / 2) + (Math.random() - 0.5) * 0.9;
+    const a = (top ? -Math.PI / 2 : Math.PI / 2) + S.rot + (Math.random() - 0.5) * 0.9;
     const m = makeMolecule(a, R * 0.9, "ch4");
     S.mols.push(m);
     const x = CX + Math.cos(a) * R, y = CY + Math.sin(a) * R;
     burst(x, y, 6, { color: ["#ffb35c", "#ffe0b3"], speed: 70, size: 4, life: 0.6 });
     if (!S.seen.methane) {
       S.seen.methane = 1;
-      FX.toast("🧊", "Permafrost is thawing!", "Arctic soils hold about twice as much carbon as the atmosphere. Thawing releases methane (CH₄) — slice it fast, it's extra potent.", { ms: 6500 });
+      FX.toast("art:icecube", "Permafrost is thawing!", "Arctic soils hold about twice as much carbon as the atmosphere. Thawing releases methane (CH₄) — slice it fast, it's extra potent.", { ms: 6500 });
     }
   }
 
   function update(dt) {
     S.t += dt;
-    S.rot += dt * 0.05;
+    S.rot = sway(S.t);
 
     // delayed cascades
     if (S.queue.length) {
@@ -714,7 +779,9 @@
 
     if (S.comboT > 0) { S.comboT -= dt; if (S.comboT <= 0) { S.combo = 0; comboDirty = true; } }
 
+    const before = Math.floor(S.year);
     S.year += dt / YEAR_SECONDS;
+    if (Math.floor(S.year) > before && S.history.length < END_YEAR - START_YEAR) S.history.push([before, S.temp]);
     const ch = chapterOf(S.year);
     if (S.year >= END_YEAR) { S.year = END_YEAR; endGame(true); return; }
     if (ch > S.chapter) {
@@ -793,10 +860,13 @@
         }
         sl.smokeT -= dt;
         if (sl.smokeT <= 0 && S.parts.length < 600) {
-          sl.smokeT = 0.18;
-          const c = slotCenter(i, sl.type === "coal" ? 1.05 : sl.type === "car" ? 0.2 : 0.7);
-          const out = slotAngle(i);
-          S.parts.push({ x: c.x, y: c.y, vx: Math.cos(out) * 18 + (Math.random() - 0.5) * 8, vy: Math.sin(out) * 18 + (Math.random() - 0.5) * 8, life: 1.2, max: 1.2, size: ITEM * 0.12, color: "#8b93a5", shape: "smoke", grav: 0, drag: 0.6, rot: 0, vr: 0, grow: ITEM * 0.5 });
+          sl.smokeT = sl.type === "car" ? 0.24 : 0.15;
+          const c = slotCenter(i, sl.type === "coal" ? 1.15 : sl.type === "car" ? 0.2 : 0.8);
+          const side = sl.type === "coal" ? 0.24 : sl.type === "car" ? -0.5 : -0.1; // chimney, exhaust pipe, pump head
+          c.x -= Math.sin(c.a) * side * ITEM;
+          c.y += Math.cos(c.a) * side * ITEM;
+          const out = slotAngle(i), puff = R * (sl.type === "car" ? 0.12 : 0.3);
+          S.parts.push({ x: c.x, y: c.y, vx: Math.cos(out) * puff + (Math.random() - 0.5) * puff * 0.7, vy: Math.sin(out) * puff + (Math.random() - 0.5) * puff * 0.7, z: 0, vz: (Math.random() - 0.3) * puff * 0.5, life: 1.5, max: 1.5, size: ITEM * 0.07, color: world ? (sl.type === "car" ? "#b7a9bf" : "#6d6078") : "#8b93a5", shape: "smoke", grav: 0, drag: 0.7, rot: Math.random() * 6, vr: 0.6, grow: ITEM * 0.13 });
         }
       } else if (sl.type === "tree") {
         trees++;
@@ -922,7 +992,7 @@
     S.ouch = 0.5;
     if (!S.seen.fire) {
       S.seen.fire = 1;
-      FX.toast("🔥", "Wildfire!", "Heat dries out forests, and burning trees release more CO₂ — a feedback loop. Tap the fire before it spreads.", { ms: 6000 });
+      FX.toast("art:fire", "Wildfire!", "Heat dries out forests, and burning trees release more CO₂ — a feedback loop. Tap the fire before it spreads.", { ms: 6000 });
     }
   }
 
@@ -944,7 +1014,7 @@
     S.pups.push({ kind, x: fromLeft ? -40 : W + 40, y: y0, y0, vx: fromLeft ? speed : -speed, t: 0, life: (W + 80) / speed, r: Math.max(24, R * 0.14), dead: false });
     if (!S.seen.pup) {
       S.seen.pup = 1;
-      FX.toast("🫧", "Power-up incoming!", "Slice the floating bubble before it drifts away.");
+      FX.toast("art:sun", "Power-up incoming!", "Slice the floating bubble before it drifts away.");
     }
   }
 
@@ -958,6 +1028,7 @@
     if (S.blinkT <= 0) { S.blink = 0.14; S.blinkT = 2.5 + Math.random() * 3.5; }
     if (S.blink > 0) S.blink -= dt;
     S.shake = Math.max(0, S.shake - dt * 30);
+    S.shades = Math.max(0, S.shades - dt);
   }
 
   /* ------------------------------------------------------------------ */
@@ -965,7 +1036,33 @@
   /* ------------------------------------------------------------------ */
   function heat01() { return clamp((S.temp - 1.25) / 0.75, 0, 1); }
 
-  function render() {
+  function trimTrail() {
+    const now = performance.now();
+    while (trail.length && now - trail[0].t > 160) trail.shift();
+  }
+
+  function render(raw) {
+    tickParticles(frameDt);
+    trimTrail();
+    if (world) {
+      moveView(frameDt);
+      const dx = lookX - CX - view.x, dy = lookY - CY - view.y, k = R * view.zoom * 1.7;
+      view.look = hovering ? { x: dx / k, y: -dy / k } : null;
+      for (const m of S.mols) molPos(m);
+      S.trail = trail;
+      world.render(S, view, frameDt, raw);
+      if (!world) return; // the device gave up on 3D mid-frame; 2D takes over next frame
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      ctx.translate(CX + view.x, CY + view.y);
+      ctx.scale(view.zoom, view.zoom);
+      ctx.translate(-CX, -CY);
+      drawFloats();
+      ctx.restore();
+      return;
+    }
+    view.x = view.y = 0;
+    view.zoom = 1;
     const h = heat01();
     ctx.save();
     if (S.shake > 0 && !reduceMotion) ctx.translate((Math.random() - 0.5) * S.shake, (Math.random() - 0.5) * S.shake);
@@ -1599,8 +1696,7 @@
     ctx.restore();
   }
 
-  function drawParticles() {
-    const dt = frameDt;
+  function tickParticles(dt) {
     for (let i = S.parts.length - 1; i >= 0; i--) {
       const p = S.parts[i];
       p.life -= dt;
@@ -1610,8 +1706,14 @@
       p.vy += p.grav * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
+      p.z += (p.vz || 0) * dt;
       p.rot += p.vr * dt;
       p.size += p.grow * dt;
+    }
+  }
+
+  function drawParticles() {
+    for (const p of S.parts) {
       const a = clamp(p.life / p.max, 0, 1);
       ctx.globalAlpha = p.shape === "smoke" ? a * 0.45 : a;
       ctx.fillStyle = p.color;
@@ -1684,9 +1786,10 @@
       const sc = k < 0.15 ? easeOutBack(k / 0.15) : 1;
       ctx.globalAlpha = clamp(f.life / 0.4, 0, 1);
       ctx.font = "700 " + Math.round(f.size * sc) + "px Fredoka, sans-serif";
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "rgba(5,8,24,0.7)";
-      ctx.strokeText(f.text, f.x, f.y);
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(5, f.size * 0.28);
+      ctx.strokeStyle = "#1a1038";
+      ctx.strokeText(f.text, f.x, f.y + f.size * 0.06);
       ctx.fillStyle = f.color;
       ctx.fillText(f.text, f.x, f.y);
     }
@@ -1694,8 +1797,6 @@
   }
 
   function drawTrail() {
-    const now = performance.now();
-    while (trail.length && now - trail[0].t > 160) trail.shift();
     if (trail.length < 2) return;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -1735,22 +1836,18 @@
   function updateHud() {
     const year = Math.floor(S.year);
     if (lastHud.year !== year) { $("hud-year").textContent = year; lastHud.year = year; }
-    const prog = ((S.year - START_YEAR) / (END_YEAR - START_YEAR)) * 100;
-    $("hud-progress").style.width = prog.toFixed(2) + "%";
+    drawYearStripes(year);
     const chap = S.chapter;
     if (lastHud.chap !== chap) {
       const el = $("hud-chapter");
-      el.textContent = "Chapter " + (chap + 1);
-      const nm = document.createElement("span");
-      nm.className = "chapter-name";
-      nm.textContent = " · " + CHAPTERS[chap].name;
-      el.appendChild(nm);
+      el.textContent = CHAPTERS[chap].name;
       lastHud.chap = chap;
     }
     const temp = "+" + S.temp.toFixed(2);
     if (lastHud.temp !== temp) { $("hud-temp").textContent = temp; lastHud.temp = temp; }
     const frac = clamp((S.temp - 1.0) / 1.1, 0, 1);
     $("thermo-fill").style.height = (frac * 100).toFixed(1) + "%";
+    $("thermo").style.setProperty("--merc", S.temp < 1.3 ? "#4df0a6" : S.temp < 1.5 ? "#ffc83d" : S.temp < 1.75 ? "#ff8a3d" : "#ff4238");
     $("thermo").classList.toggle("danger", S.temp > 1.85);
     const ppm = Math.round(427 + (sky() - START_MOLECULES) * 3.2);
     if (lastHud.ppm !== ppm) { $("hud-ppm").textContent = ppm; lastHud.ppm = ppm; }
@@ -1766,12 +1863,62 @@
     const combo = S.combo >= 3 ? S.combo : 0;
     if (lastHud.combo !== combo || comboDirty) {
       const c = $("hud-combo");
-      c.textContent = "×" + multiplier().toFixed(1).replace(".0", "") + "  ·  " + S.combo + " combo";
+      c.firstElementChild.textContent = "×" + multiplier().toFixed(1).replace(".0", "");
+      c.children[1].textContent = S.combo + " combo";
       c.classList.toggle("on", combo > 0);
       c.classList.toggle("hot", S.combo >= 20);
       lastHud.combo = combo;
       comboDirty = false;
     }
+    if (combo) $("hud-combo").style.setProperty("--left", clamp(S.comboT / (1.15 * S.mods.combo), 0, 1).toFixed(3));
+  }
+
+  /* Your years, drawn like the real warming stripes: each one takes the colour of the
+   * temperature you left it at, picking up where NASA's record stops. */
+  const D = window.CLIMATE_DATA;
+  let yearCells = [];
+  function buildYearStripes() {
+    const host = $("hud-stripes");
+    host.textContent = "";
+    yearCells = [];
+    for (let i = 0; i < END_YEAR - START_YEAR; i++) {
+      const c = document.createElement("i");
+      const f = document.createElement("b");
+      c.appendChild(f);
+      if (i && i % 5 === 0) c.className = "gap";
+      host.appendChild(c);
+      yearCells.push(f);
+    }
+  }
+  function drawYearStripes(year) {
+    if (!yearCells.length) buildYearStripes();
+    const n = year - START_YEAR;
+    if (lastHud.cell !== n) {
+      yearCells.forEach((f, i) => { if (i < S.history.length) { f.style.transform = "none"; f.style.background = D.futureColor(S.history[i][1]); } else { f.style.transform = "scaleX(0)"; } f.parentNode.classList.toggle("now", i === n); });
+      lastHud.cell = n;
+    }
+    const f = yearCells[n];
+    if (f) { f.style.transform = "scaleX(" + (S.year - year).toFixed(3) + ")"; f.style.background = D.futureColor(S.temp); }
+  }
+  /** Results: 145 real years, then the ones you just played. */
+  function drawReportStripes() {
+    const cv2 = $("over-stripes"), w = cv2.clientWidth || 520, h = 76, d = Math.min(window.devicePixelRatio || 1, 2), x = cv2.getContext("2d");
+    cv2.width = w * d; cv2.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+    const real = D.temps.filter((r) => r[0] < START_YEAR), split = Math.round(w * 0.6), rw = split / real.length, total = END_YEAR - START_YEAR, yw = (w - split) / total;
+    real.forEach((r, i) => { x.fillStyle = D.color(r[1]); x.fillRect(Math.floor(i * rw), 0, Math.ceil(rw) + 1, h); });
+    x.fillStyle = "#fff4dc"; x.fillRect(split, 0, w - split, h);
+    let k = 0;
+    const step = () => {
+      for (let j = 0; j < (reduceMotion ? total : 1); j++) {
+        const px = Math.floor(split + k * yw), pw = Math.ceil(yw);
+        if (S.history[k]) { x.fillStyle = D.futureColor(S.history[k][1]); x.fillRect(px, 0, pw, h); }
+        else if (k < total) { x.fillStyle = "#eadcc0"; x.fillRect(px, 0, Math.max(1, pw - 2), h); }
+        k++;
+      }
+      x.fillStyle = "#1a1038"; x.fillRect(split - 1.5, 0, 3, h);
+      if (k <= total) endLater(step, 34);
+    };
+    endLater(step, 420);
   }
 
   function showHud(on) {
@@ -1826,14 +1973,16 @@
     host.textContent = "";
     pool.forEach((c) => {
       const el = document.createElement("button");
-      el.className = "card";
+      el.className = "card hue-" + c.hue;
       el.type = "button";
-      const ico = document.createElement("div"); ico.className = "c-ico"; ico.textContent = c.icon;
+      const ico = document.createElement("div"); ico.className = "c-ico"; FX.setIcon(ico, c.icon);
+      const txt = document.createElement("div"); txt.className = "c-body";
       const nm = document.createElement("div"); nm.className = "c-name"; nm.textContent = c.name;
       const ef = document.createElement("div"); ef.className = "c-effect"; ef.textContent = c.effect;
       const fa = document.createElement("div"); fa.className = "c-fact"; fa.textContent = c.fact;
       const sr = document.createElement("div"); sr.className = "c-src"; sr.textContent = "Source: " + c.src;
-      el.append(ico, nm, ef, fa, sr);
+      txt.append(nm, ef, fa, sr);
+      el.append(ico, txt);
       el.addEventListener("click", () => pickCard(c, el));
       el.addEventListener("mouseenter", () => Sfx.tick());
       host.appendChild(el);
@@ -1869,7 +2018,7 @@
     S.taken.forEach((id) => {
       const c = CARDS.find((x) => x.id === id);
       const sp = document.createElement("span");
-      sp.textContent = c.icon + " " + c.name;
+      sp.append(FX.art(c.icon.slice(4)), c.name);
       host.appendChild(sp);
     });
     screen("screen-pause");
@@ -1891,14 +2040,15 @@
     S.phase = "over";
     pointers.clear();
     pointerDown = false;
+    if (!won) S.history.push([Math.floor(S.year), S.temp]);
     S.queue.length = 0; // nothing may change the score after the results are drawn
     if (window.Music) Music.stop();
     const temp = S.temp;
     const stars = !won ? 0 : temp <= 1.5 ? 3 : temp <= 1.7 ? 2 : 1;
     $("over-kicker").textContent = won ? "2050 · Mission complete" : Math.floor(S.year) + " · Tipping point";
-    $("over-title").textContent = won ? (stars === 3 ? "Paris Hero! 🏆" : stars === 2 ? "So close! 🌍" : "You made it to 2050!") : "Tipping point! 🔥";
+    $("over-title").textContent = won ? (stars === 3 ? "Paris Hero!" : stars === 2 ? "So close!" : "You made it!") : "Tipping point!";
     $("over-temp").textContent = "+" + temp.toFixed(2);
-    $("over-temp").parentElement.style.color = temp <= 1.5 ? "var(--mint)" : temp <= 1.7 ? "var(--sun)" : "var(--coral)";
+    $("screen-over").dataset.grade = won ? String(stars) : "0";
     const msg = won
       ? stars === 3
         ? "You held warming at or below 1.5 °C — the Paris Agreement's most ambitious goal. That's exactly the future scientists say is still possible if we move fast."
@@ -1931,7 +2081,9 @@
     FX.clearToasts();
     document.body.classList.add("toasts-top");
     screen("screen-over");
+    $("screen-over").scrollTop = 0;
     showHud(false);
+    drawReportStripes();
 
     // Persist best
     const best = FX.getStore("coolit.best", null) || { score: 0, temp: null };
@@ -1953,14 +2105,14 @@
       }
       endLater(() => {
         if (stars >= 2) FX.confetti({ count: stars === 3 ? 220 : 120, power: 1.2 });
-        if (stars === 3) endLater(() => FX.confetti({ count: 80, emoji: "🌍" }), 300);
+        if (stars === 3) endLater(() => FX.confetti({ count: 120, power: 1.4 }), 420);
         Sfx.fanfare();
       }, 500 + stars * 380);
     } else {
       Sfx.lose();
       S.shake = 14;
     }
-    if (newBest) endLater(() => FX.toast("🏅", "New personal best!", S.score.toLocaleString() + " cool points"), 1600);
+    if (newBest) endLater(() => FX.toast("art:trophy", "New personal best!", S.score.toLocaleString() + " cool points"), 1600);
   }
 
   function shareScore() {
@@ -1983,7 +2135,7 @@
   /* ------------------------------------------------------------------ */
   /* Wiring                                                              */
   /* ------------------------------------------------------------------ */
-  function syncMute() { $("btn-mute").textContent = Sfx.muted ? "🔇" : "🔊"; }
+  function syncMute() { $("btn-mute").innerHTML = FX.svg(Sfx.muted ? "mute" : "sound"); }
   $("btn-mute").addEventListener("click", () => { Sfx.unlock(); Sfx.toggleMute(); syncMute(); });
   $("btn-pause").addEventListener("click", () => { Sfx.click(); pause(); });
   $("btn-resume").addEventListener("click", () => { Sfx.click(); resume(); });
@@ -2015,6 +2167,10 @@
     update: (dt) => update(dt),
     CARDS,
     TUNE,
+    view,
+    get world() { return world; },
+    // Advance the world without waiting for real time (used by the screenshot tools).
+    warp(seconds) { for (let i = 0; i < seconds * 60; i++) { if (S.phase === "playing") update(1 / 60); else S.t += 1 / 60; tickParticles(1 / 60); } moveView(0, true); if (world) world.settle(S); },
     pick: (i) => { const el = $("cards").children[i]; if (el) el.click(); },
   };
   window.__game = game;
@@ -2026,16 +2182,20 @@
   let prev = performance.now();
   resize();
   S = newState("title");
+  boot3D();
+  resize();
+  moveView(0, true);
 
   function frame(now) {
-    frameDt = Math.min(0.05, (now - prev) / 1000);
+    const raw = Math.max(0, (now - prev) / 1000);
+    frameDt = Math.min(0.05, raw);
     prev = now;
     if (S.phase === "playing") {
       update(frameDt);
       if (S.phase === "playing" || S.phase === "upgrade") updateHud();
     } else if (S.phase === "title") {
       S.t += frameDt;
-      S.rot += frameDt * 0.05;
+      S.rot = sway(S.t);
       for (const m of S.mols) { m.ang += m.angV * frameDt; m.spin += m.spinV * frameDt; }
       tickFace(frameDt);
       if (Math.random() < frameDt * 0.25) S.joy = 0.6;
@@ -2051,7 +2211,7 @@
         }
       }
     }
-    render();
+    render(raw);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
